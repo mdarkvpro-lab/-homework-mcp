@@ -1,0 +1,108 @@
+# MCP Inspector CLI session, 2026-12-18 (today = 2026-12-18)
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=Maths --tool-arg title=Exercises 4-6 p.52 --tool-arg due_date=2026-12-21
+  isError: False
+   {
+  "id": 1,
+  "subject": "Maths",
+  "title": "Exercises 4-6 p.52",
+  "due_date": "2026-12-21",
+  "done": false
+}
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=French --tool-arg title=Essay on Le Petit Prince --tool-arg due_date=2026-12-24
+  isError: False
+   {
+  "id": 2,
+  "subject": "French",
+  "title": "Essay on Le Petit Prince",
+  "due_date": "2026-12-24",
+  "done": false
+}
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=Physics --tool-arg title=Lab report --tool-arg due_date=2027-01-15
+  isError: False
+   {
+  "id": 3,
+  "subject": "Physics",
+  "title": "Lab report",
+  "due_date": "2027-01-15",
+  "done": false
+}
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=Maths --tool-arg title=Old --tool-arg due_date=2026-12-01
+  isError: True
+   Error executing tool add_homework: due_date 2026-12-01 is in the past (today is 2026-12-18)
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=Maths --tool-arg title=Bad --tool-arg due_date=2026-02-30
+  isError: True
+   Error executing tool add_homework: due_date must be a real date in YYYY-MM-DD format, got '2026-02-30'
+
+$ inspector --cli <server> --method tools/call --tool-name add_homework --tool-arg subject=  --tool-arg title=Bad --tool-arg due_date=2026-12-30
+  isError: True
+   Error executing tool add_homework: subject must be a non-empty string
+
+$ inspector --cli <server> --method tools/call --tool-name list_due --tool-arg days=7
+  isError: False
+   {
+  "id": 1,
+  "subject": "Maths",
+  "title": "Exercises 4-6 p.52",
+  "due_date": "2026-12-21",
+  "done": false
+}
+   {
+  "id": 2,
+  "subject": "French",
+  "title": "Essay on Le Petit Prince",
+  "due_date": "2026-12-24",
+  "done": false
+}
+
+$ inspector --cli <server> --method tools/call --tool-name list_due --tool-arg days=-3
+  isError: True
+   Error executing tool list_due: days must be between 0 and 365
+
+$ inspector --cli <server> --method tools/call --tool-name list_due --tool-arg days=1000
+  isError: True
+   Error executing tool list_due: days must be between 0 and 365
+
+$ inspector --cli <server> --method tools/call --tool-name list_due --tool-arg days=abc
+  REJECTED BY INSPECTOR before reaching the server: Invalid value for tool argument "days": the tool's inputSchema declares it an integer, and the value does not parse as one.
+
+$ inspector --cli <server> --method tools/call --tool-name mark_done --tool-arg id=1
+  isError: False
+   {
+  "id": 1,
+  "subject": "Maths",
+  "title": "Exercises 4-6 p.52",
+  "due_date": "2026-12-21",
+  "done": true
+}
+
+$ inspector --cli <server> --method tools/call --tool-name mark_done --tool-arg id=1
+  isError: True
+   Error executing tool mark_done: homework 1 is already done
+
+$ inspector --cli <server> --method tools/call --tool-name mark_done --tool-arg id=42
+  isError: True
+   Error executing tool mark_done: homework 42 does not exist
+
+$ inspector --cli <server> --method tools/call --tool-name mark_done --tool-arg id=0
+  isError: True
+   Error executing tool mark_done: id must be 1 or more
+
+$ inspector --cli <server> --method tools/call --tool-name list_due --tool-arg days=7
+  isError: False
+   {
+  "id": 2,
+  "subject": "French",
+  "title": "Essay on Le Petit Prince",
+  "due_date": "2026-12-24",
+  "done": false
+}
+
+# rows in the database afterwards
+  (1, 'Maths', 'Exercises 4-6 p.52', '2026-12-21', 1, '2026-12-18 20:21:02')
+  (2, 'French', 'Essay on Le Petit Prince', '2026-12-24', 0, None)
+  (3, 'Physics', 'Lab report', '2027-01-15', 0, None)

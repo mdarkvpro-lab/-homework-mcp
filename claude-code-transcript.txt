@@ -1,0 +1,36 @@
+$ claude -p "I have a maths exercise sheet (ex 4-6 p.52) for Monday, a French essay on Le Petit Prince for Thursday, a physics lab report for January 15, and a history summary that was due last Monday. Save them."
+I saved three of the four. The history summary isn't saved.
+
+| # | Subject | Task | Due |
+|---|---|---|---|
+| 1 | Maths | Exercise sheet: ex 4-6 p.52 | Mon 21 Dec 2026 |
+| 2 | French | Essay on Le Petit Prince | Thu 24 Dec 2026 |
+| 3 | Physics | Lab report | Fri 15 Jan 2027 |
+
+I read "Monday" and "Thursday" as next week, since today is Friday 18 December.
+
+**History summary:** it was due last Monday, 14 December. The homework tracker only accepts due dates from today onward, so I can't save it with its real date. I can save it with today's date (or a later one if your teacher gave you an extension), so it shows up as something to hand in. Do you want me to do that?
+
+$ claude -p "What homework is due this week?"
+You have 2 assignments due in the next 7 days, and nothing is overdue:
+
+| Due | Subject | Assignment |
+|---|---|---|
+| Mon 21 Dec | Maths | Exercise sheet: ex 4–6, p.52 |
+| Thu 24 Dec | French | Essay on *Le Petit Prince* |
+
+The Maths sheet is due first, in 3 days. The essay will probably take longer, so you could start it early.
+
+$ claude -p "I finished the maths sheet."
+Well done! I've marked the maths exercise sheet (ex 4–6, p.52, due 21 Dec) as finished.
+
+Still to do:
+- **French:** essay on *Le Petit Prince*, due 24 Dec
+- **Physics:** lab report, due 15 Jan
+
+$ claude -p "What is still due this week?"
+Only one thing is still due this week:
+
+- **French**: essay on *Le Petit Prince*, due **Thursday 24 December** (6 days from now).
+
+Nothing is overdue. The Maths exercise sheet due on the 21st isn't on the open list any more, so it looks like it's already marked as done. The Physics lab report isn't due until 15 January.
